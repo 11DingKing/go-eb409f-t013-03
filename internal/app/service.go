@@ -190,7 +190,9 @@ func (s *Service) CompleteReconnect(planID string, params domain.SyncParams) err
 		return err
 	}
 	if err := domain.SyncAllowed(params, s.cfg.Sync); err != nil {
-		return fmt.Errorf("synchronisation check failed for plan %s: %v", planID, err)
+		// Return the synchronisation error unchanged so callers can still
+		// classify it through errors.Is.
+		return err
 	}
 	return p.CompleteReconnect(s.clock.Now())
 }
